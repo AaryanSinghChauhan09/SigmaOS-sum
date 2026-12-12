@@ -1,8 +1,7 @@
 #![forbid(unsafe_code)]
 use sigmaos_sum::{checksum_file, checksum_reader, Algo};
 use std::env;
-use std::fs::File;
-use std::io::{self, Read, Write};
+use std::io::{self, Write};
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
