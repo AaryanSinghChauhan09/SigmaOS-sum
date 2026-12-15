@@ -131,7 +131,7 @@ fn gnu_differential_files() {
     let f1 = dir.join("f1.txt");
     let f2 = dir.join("f2.bin");
     std::fs::write(&f1, b"hello world\n").unwrap();
-    std::fs::write(&f2, &[0x55u8; 1500]).unwrap();
+    std::fs::write(&f2, [0x55u8; 1500]).unwrap();
     let missing = dir.join("no-such-file");
 
     for args in [
@@ -143,8 +143,7 @@ fn gnu_differential_files() {
         vec![f1.to_str().unwrap(), missing.to_str().unwrap()],
         vec!["--", f1.to_str().unwrap()],
     ] {
-        let argrefs: Vec<&str> = args.iter().map(|s| *s).collect();
-        assert_same(&argrefs, b"stdin-data\n");
+        assert_same(&args, b"stdin-data\n");
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
