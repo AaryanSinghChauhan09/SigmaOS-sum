@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - sum(1)/cksum-compatible file checksum
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-sum-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
