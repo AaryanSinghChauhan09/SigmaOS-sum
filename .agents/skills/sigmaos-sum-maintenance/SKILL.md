@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sum-maintenance
-description: Maintain SigmaOS-sum (system): sum(1)/cksum-compatible file checksum
+description: "Maintain SigmaOS-sum (system): sum(1)/cksum-compatible file checksum"
 ---
 
 # SigmaOS-sum Maintenance & Parity Skill
