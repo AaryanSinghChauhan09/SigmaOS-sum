@@ -22,7 +22,14 @@ cargo fmt --check
 
 ## Component notes
 
-- sum(1)/cksum-compatible file checksum
+- sum(1)-compatible BSD/SysV checksum (GNU coreutils 9.4 digest.c
+  HASH_ALGO_SUM + sum.c): -r BSD (1024-byte blocks, default),
+  -s/--sysv System V (512-byte blocks), getopt_long "rs" emulation
+  with POSIXLY_CORRECT/_POSIX_OPTION_ORDER non-permuting mode,
+  glibc ambiguous-option "possibilities:" diagnostics, stdin "-"
+  handling, and GNU-exact "%05d %5s" / "%d %s" output.
+- Differential contract: stdout/stderr/exit byte-identical to GNU
+  sum 9.4.
 
 ## Repository Skill
 

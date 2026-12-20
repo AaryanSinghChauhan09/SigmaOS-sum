@@ -142,19 +142,28 @@ fn main() -> ExitCode {
     let mut algo = Algo::Bsd;
     let mut operands: Vec<OsString> = Vec::new();
 
-    // getopt_long(argc, argv, "rs", long_options, NULL), permuting:
-    // options may follow operands; "--" ends option processing.
+    // getopt_long(argc, argv, "rs", long_options, NULL): permutes
+    // unless POSIXLY_CORRECT/_POSIX_OPTION_ORDER is set, in which case
+    // option processing stops at the first non-option operand.
+    let posix = std::env::var_os("POSIXLY_CORRECT").is_some()
+        || std::env::var_os("_POSIX_OPTION_ORDER").is_some();
+    let mut options_done = false;
     let raw: Vec<&[u8]> = argv.iter().map(|a| a.as_bytes()).collect();
     let mut i = 1usize;
     while i < raw.len() {
         let arg = raw[i];
-        if arg == b"--" {
+        if !options_done && arg == b"--" {
             operands.extend_from_slice(&argv[i + 1..]);
             break;
         }
-        if arg.len() < 2 || arg[0] != b'-' {
+        if !options_done && arg.len() >= 2 && arg[0] == b'-' {
+            // option — fall through to option handling below
+        } else {
             // operand (including a lone "-")
             operands.push(argv[i].clone());
+            if posix {
+                options_done = true;
+            }
             i += 1;
             continue;
         }
@@ -177,11 +186,18 @@ fn main() -> ExitCode {
                 }
             }
             if ambiguous {
-                eprintln!(
-                    "{}: option '--{}' is ambiguous",
+                // glibc: option '--<body>' is ambiguous; possibilities: '--a' '--b'
+                let mut m = format!(
+                    "{}: option '--{}' is ambiguous; possibilities:",
                     prog,
-                    String::from_utf8_lossy(name)
+                    String::from_utf8_lossy(body)
                 );
+                for lo in LONGOPTS {
+                    if lo.name.as_bytes().starts_with(name) {
+                        m.push_str(&format!(" '--{}'", lo.name));
+                    }
+                }
+                eprintln!("{}", m);
                 try_help(prog);
             }
             match found {
