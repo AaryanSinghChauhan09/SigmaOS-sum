@@ -4,7 +4,7 @@ sum(1)/cksum-compatible file checksum
 
 ## Overview
 
-`SigmaOS-sum` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-sum` — sum(1)/cksum-compatible file checksum. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
