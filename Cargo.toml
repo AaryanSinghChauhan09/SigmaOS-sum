@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.73"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS sum — checksum and block count"
+description = "sum(1)/cksum-compatible file checksum"
 license = "GPL-3.0-or-later"
 publish = false
 
